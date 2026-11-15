@@ -10,6 +10,8 @@ import org.bukkit.inventory.CraftingRecipe;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.Recipe;
 import wbe.hephaestusForge.HephaestusForge;
+import wbe.hephaestusForge.items.DeathItem;
+import wbe.hephaestusForge.items.ExecutableItem;
 import wbe.hephaestusForge.items.Item;
 import wbe.hephaestusForge.listeners.MenuListeners;
 import wbe.hephaestusForge.util.Utilities;
@@ -53,9 +55,10 @@ public class CommandListener implements CommandExecutor {
                     player = Bukkit.getPlayer(args[2]);
                 }
 
-                boolean ok = utilities.giveItem(player, args[1]);
+                Item item = utilities.getItemByName(args[1]);
+                ExecutableItem executableItem = new ExecutableItem(item, args[1]);
+                boolean ok = utilities.giveItemToPlayer(player, executableItem);
                 if(ok) {
-                    Item item = utilities.getItemByName(args[1]);
                     sender.sendMessage(HephaestusForge.messages.itemGiven
                             .replace("%item%", item.getName())
                             .replace("%player%", player.getName()));
@@ -122,11 +125,30 @@ public class CommandListener implements CommandExecutor {
                     player = Bukkit.getPlayer(args[2]);
                 }
 
-                boolean ok = utilities.giveSavedItem(player, args[1]);
+                ItemStack item = utilities.getSavedItemByName(args[1]);
+                boolean ok = utilities.giveItemToPlayer(player, item);
                 if(ok) {
-                    ItemStack item = utilities.getSavedItemByName(args[1]);
                     sender.sendMessage(HephaestusForge.messages.savedItemGiven
                             .replace("%item%", item.getItemMeta().getDisplayName())
+                            .replace("%player%", player.getName()));
+                } else {
+                    sender.sendMessage(HephaestusForge.messages.itemNotFound
+                            .replace("%item%", args[1]));
+                }
+            } else if(args[0].equalsIgnoreCase("deathItem")) {
+                if(!sender.hasPermission("hephaestusforge.command.deathItem")) {
+                    sender.sendMessage(HephaestusForge.messages.noPermission);
+                    return false;
+                }
+
+                if(args.length > 1) {
+                    player = Bukkit.getPlayer(args[1]);
+                }
+
+                boolean ok = utilities.giveItemToPlayer(player, new DeathItem());
+                if(ok) {
+                    sender.sendMessage(HephaestusForge.messages.itemGiven
+                            .replace("%item%", HephaestusForge.config.deathItemName)
                             .replace("%player%", player.getName()));
                 } else {
                     sender.sendMessage(HephaestusForge.messages.itemNotFound

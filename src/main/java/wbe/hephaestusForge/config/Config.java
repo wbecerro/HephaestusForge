@@ -18,6 +18,13 @@ public class Config {
 
     private FileConfiguration itemsConfig;
 
+    public Material deathItemMaterial;
+    public String deathItemName;
+    public List<String> deathItemLore = new ArrayList<>();
+    public boolean deathItemGlow;
+    public boolean deathItemSaveItems;
+    public boolean deathItemSaveXp;
+
     public String menuTitle;
     public Material menuBorderMaterial;
     public ItemStack menuResultItem;
@@ -57,6 +64,13 @@ public class Config {
         this.itemsConfig = itemsConfig;
 
         loadSavedItems();
+
+        deathItemMaterial = Material.valueOf(config.getString("DeathItem.material"));
+        deathItemName = config.getString("DeathItem.name").replace("&", "§");
+        deathItemLore = config.getStringList("DeathItem.lore");
+        deathItemGlow = config.getBoolean("DeathItem.glow");
+        deathItemSaveItems = config.getBoolean("DeathItem.saveItems");
+        deathItemSaveXp = config.getBoolean("DeathItem.saveXp");
 
         menuTitle = config.getString("Menu.title").replace("&", "§");
         menuBorderMaterial = Material.valueOf(config.getString("Menu.borderMaterial"));
@@ -117,7 +131,7 @@ public class Config {
             List<String> lore = config.getStringList("Items." + item + ".lore");
             List<String> commands = config.getStringList("Items." + item + ".commands");
             boolean glow = config.getBoolean("Items." + item + ".glow");
-            boolean infinite = config.getBoolean("Items." + item + ".infinite");
+            boolean infinite = config.getBoolean("Items." + item + ".infinite", false);
 
             items.put(item, new Item(material, name, lore, commands, glow, infinite));
         }

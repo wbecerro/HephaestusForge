@@ -22,6 +22,7 @@ public class Messages {
     public String recipeNotSupported;
     public String savedItemGiven;
     public String savedItemGiveArgs;
+    public String usedDeathItem;
     public List<String> help = new ArrayList<>();
 
     public Messages(FileConfiguration config) {
@@ -40,6 +41,7 @@ public class Messages {
         recipeNotSupported = config.getString("Messages.recipeNotSupported").replace("&", "§");
         savedItemGiven = config.getString("Messages.savedItemGiven").replace("&", "§");
         savedItemGiveArgs = config.getString("Messages.savedItemGiveArgs").replace("&", "§");
+        usedDeathItem = config.getString("Messages.usedDeathItem").replace("&", "§");
         help = config.getStringList("Messages.help");
     }
 }

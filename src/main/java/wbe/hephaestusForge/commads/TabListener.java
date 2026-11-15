@@ -18,7 +18,7 @@ import java.util.List;
 
 public class TabListener implements TabCompleter {
 
-    private final List<String> subCommands = Arrays.asList("help", "give", "item", "addItem", "recipe", "reload");
+    private final List<String> subCommands = Arrays.asList("help", "give", "item", "deathItem", "addItem", "recipe", "reload");
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String label, String[] args) {
@@ -62,6 +62,15 @@ public class TabListener implements TabCompleter {
                     completions.add("minecraft");
                     completions.add("hephaestusforge");
                     completions.add("rareproperties");
+                    break;
+                case "deathitem":
+                    for(Player player : Bukkit.getOnlinePlayers()) {
+                        if(args[1].isEmpty()) {
+                            completions.add(player.getName());
+                        } else if(player.getName().startsWith(args[1])) {
+                            completions.add(player.getName());
+                        }
+                    }
                     break;
             }
         }

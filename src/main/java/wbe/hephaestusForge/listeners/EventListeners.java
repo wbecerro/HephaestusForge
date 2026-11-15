@@ -17,5 +17,6 @@ public class EventListeners {
         pluginManager.registerEvents(new LootGenerateListeners(), plugin);
         pluginManager.registerEvents(new MenuListeners(), plugin);
         pluginManager.registerEvents(new EntityDropItemListeners(), plugin);
+        pluginManager.registerEvents(new PlayerDeathListeners(), plugin);
     }
 }
