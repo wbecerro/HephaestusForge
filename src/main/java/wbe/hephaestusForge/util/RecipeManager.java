@@ -92,7 +92,7 @@ public class RecipeManager {
         if(type.equalsIgnoreCase("material")) {
             return new ItemStack(Material.valueOf(material), amount);
         } else {
-            ItemStack item = HephaestusForge.config.savedItems.get(material);
+            ItemStack item = new ItemStack(HephaestusForge.config.savedItems.get(material));
             item.setAmount(amount);
             return item;
         }
@@ -113,7 +113,7 @@ public class RecipeManager {
                     if(type.equalsIgnoreCase("material")) {
                         ingredients.put(ingredient.charAt(0), new ItemStack(Material.valueOf(material)));
                     } else if(type.equalsIgnoreCase("item")) {
-                        ingredients.put(ingredient.charAt(0), HephaestusForge.config.savedItems.get(material));
+                        ingredients.put(ingredient.charAt(0), new ItemStack(HephaestusForge.config.savedItems.get(material)));
                     }
                 }
 
@@ -128,7 +128,7 @@ public class RecipeManager {
                     if(type.equalsIgnoreCase("material")) {
                         ingredients.put(new ItemStack(Material.valueOf(material)), amount);
                     } else if(type.equalsIgnoreCase("item")) {
-                        ingredients.put(HephaestusForge.config.savedItems.get(material), amount);
+                        ingredients.put(new ItemStack(HephaestusForge.config.savedItems.get(material)), amount);
                     }
                 }
 
@@ -142,7 +142,7 @@ public class RecipeManager {
                 if(type.equalsIgnoreCase("material")) {
                     input = new ItemStack(Material.valueOf(material));
                 } else if(type.equalsIgnoreCase("item")) {
-                    input = HephaestusForge.config.savedItems.get(material);
+                    input = new ItemStack(HephaestusForge.config.savedItems.get(material));
                 }
 
                 loadFurnaceRecipe(id, input, exp, time);
@@ -155,7 +155,7 @@ public class RecipeManager {
                 if(type.equalsIgnoreCase("material")) {
                     input = new ItemStack(Material.valueOf(material));
                 } else if(type.equalsIgnoreCase("item")) {
-                    input = HephaestusForge.config.savedItems.get(material);
+                    input = new ItemStack(HephaestusForge.config.savedItems.get(material));
                 }
 
                 loadBlastingRecipe(id, input, exp, time);
@@ -168,7 +168,7 @@ public class RecipeManager {
                 if(type.equalsIgnoreCase("material")) {
                     input = new ItemStack(Material.valueOf(material));
                 } else if(type.equalsIgnoreCase("item")) {
-                    input = HephaestusForge.config.savedItems.get(material);
+                    input = new ItemStack(HephaestusForge.config.savedItems.get(material));
                 }
 
                 loadSmokingRecipe(id, input, exp, time);
@@ -181,7 +181,7 @@ public class RecipeManager {
                 if(type.equalsIgnoreCase("material")) {
                     input = new ItemStack(Material.valueOf(material));
                 } else if(type.equalsIgnoreCase("item")) {
-                    input = HephaestusForge.config.savedItems.get(material);
+                    input = new ItemStack(HephaestusForge.config.savedItems.get(material));
                 }
 
                 loadCampfireRecipe(id, input, exp, time);
